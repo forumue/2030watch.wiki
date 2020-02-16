@@ -1,0 +1,20 @@
+# Local setup
+You can follow the steps described in the [README](https://github.com/forumue/2030watch#2030watch) to get the code running locally. Since it's an npm project all used modules are listed in the `package.json`. The `nuxt.config.js` file contains configurations and modules (nuxt-matomo, @nuxtjs/sitemap) used to generate the website. 
+
+# The project's architecture
+* This is a static site built with [Nuxt.js](https://nuxtjs.org)/Vue.js.
+* Nuxt is used to generate all files in advance.
+* The website is served using GitHub pages with a custom URL.
+* After pushing code/branches to the master branch [Travis CI](https://travis-ci.org/forumue/2030watch) builds and deploys the page automatically. Travis fetches and transforms the data (see below), generates the static files and pushes them to the gh-pages branch.
+
+# Data sources and data transformation
+* The data/content is stored in Google spreadsheets and transformed to JSON files.
+* Travis fetches the current data after pushing/merging code to the master branch. If there are only changes regarding the data files you can trigger a new build manually using Travis.
+* SDG and indicator data is mainly stored in the spreadsheets.
+* Travis executes `node data/load-data.js` to fetch, transform and create the following files: `indiNav.json` (used to navigate over all indicators), `sdgs.json`, `indicators.json`. 
+
+## Google spreadsheets as 'database'
+The following sources are relevant:
+* [Indicator catalogue](https://docs.google.com/spreadsheets/d/1R9hrOHrW9auI6nwRo9tqsBdvTcOjH7WfhLCIVWT5MRc/edit#gid=227640011) (accessible with the corresponding rights): Contains an overview of the SDGs and indicators. All indicators reference the corresponding data sheets, see column 'url'.
+* Indicators data sheets: Time series, comparison between countries, references, sources etc. are noted.
+* [SDG content](https://docs.google.com/spreadsheets/d/1v1uP4I5TSua4QaxHH8s4Ctwl5Uey7sGweewOwlspyoM/edit#gid=281781976) (restricted access) – slug, SDG color, label, description – is stored and configurable in this spreadsheet. 
